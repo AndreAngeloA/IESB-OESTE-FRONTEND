@@ -2,9 +2,11 @@ import styles from './styles.module.css';
 import { useTaskContext } from '../../contexts/TaskContext/useTaskContext';
 
 export function CountDown() {
-  const taskContext = useTaskContext();
+  const { state } = useTaskContext();
 
-  console.log(taskContext);
-
-  return <div className={styles.container}>00:00</div>;
+  return (
+    <div className={styles.container}>
+      {state.formattedSecondsRemaining}
+    </div>
+  );
 }
